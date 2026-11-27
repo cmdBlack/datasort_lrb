@@ -58,10 +58,27 @@ def process_df(frame):
         
         frame3 = frame.pivot_table(index='time', columns='date', values='Value', aggfunc='first')
         
-        return frame3
+        frame4 = frame3.copy()
+        
+        sum_lst = []
+        mean_lst = []
+        max_lst = []
+        min_lst = []
+        for date in frame4.columns:
+            sum_lst.append(frame4[date].sum())
+            mean_lst.append(frame4[date].mean())
+            max_lst.append(frame4[date].max())
+            min_lst.append(frame4[date].min())
+        frame4.loc['SUM'] = sum_lst
+        frame4.loc['MEAN'] = mean_lst
+        frame4.loc['MAX'] = max_lst
+        frame4.loc['MIN'] = min_lst
+        
+        
+        return frame4
 
 
-def split_csv_by_column(input_file, output_dir='output'):
+def split_csv_by_column(input_file, output_dir='outputs'):
     # Read the main CSV
     df = pd.read_csv(input_file)
     
@@ -75,6 +92,18 @@ def split_csv_by_column(input_file, output_dir='output'):
         
     # Extract the base name of the input file without its extension
     input_base_name = os.path.splitext(os.path.basename(input_file))[0]
+    
+    # Determine specific subfolder based on the source CSV filename keyword
+    if 'RF' in input_base_name:
+        subfolder = os.path.join(output_dir, 'rainfall')
+    elif 'WL' in input_base_name:
+        subfolder = os.path.join(output_dir, 'waterlevel')
+    else:
+        subfolder = os.path.join(output_dir, 'Others')
+        
+    # Ensure the targeted subfolder exists
+    if not os.path.exists(subfolder):
+        os.makedirs(subfolder)
     
     
     # Iterate through all columns other than DateTime
@@ -92,7 +121,7 @@ def split_csv_by_column(input_file, output_dir='output'):
         
         # Generate a safe filename
         safe_col_name = clean_filename(col)
-        output_filename = os.path.join(output_dir, f"{safe_col_name}_{input_base_name}.csv")
+        output_filename = os.path.join(subfolder, f"{safe_col_name}_{input_base_name}.csv")
         # Save to CSV
         dframe.to_csv(output_filename, index_label='time(utc)')
         print(f"Created: {output_filename}")

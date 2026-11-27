@@ -110,10 +110,10 @@ for csv in tqdm(wl_file_list):
     data = pd.read_csv(csv)
     df = pd.DataFrame(data)
     df.set_index('time(utc)', inplace=True)
-#    df.drop(labels='SUM', inplace=True)
-#    df.drop(labels='MEAN', inplace=True)
-#    df.drop(labels='MAX', inplace=True)
-#    df.drop(labels='MIN', inplace=True)
+    df.drop(labels='SUM', inplace=True)
+    df.drop(labels='MEAN', inplace=True)
+    df.drop(labels='MAX', inplace=True)
+    df.drop(labels='MIN', inplace=True)
     time_utc = list(df.index)
     alert = np.zeros(len(df))
     alarm = np.zeros(len(df))
@@ -130,7 +130,7 @@ for csv in tqdm(wl_file_list):
         alert += 6.24
         alarm += 7.88
         critical += 9.31
-        title = 'GILBERT WATERLEVEL'
+        title = 'GILBERT (LAOAG CITY) WATERLEVEL'
         #title = 'BANTAY WATERLEVEL' if 'wl' in csv else 'BANTAY RAINFALL'
     elif 'Sarrat' in csv:
         alert += 14.11
@@ -143,68 +143,68 @@ for csv in tqdm(wl_file_list):
         alert += 27.86
         alarm += 29.35
         critical += 30.72
-        title = 'CALLUSA WATERLEVEL'
+        title = 'CALLUSA (PIDDIG) WATERLEVEL'
         # title = 'LAPAZ WATERLEVEL' if 'wl' in csv else 'LAPAZ RAINFALL'
 
     elif 'Bagbag' in csv:
         alert += 39.56
         alarm += 40.42
         critical += 41.28
-        title = 'BAGBAG WATERLEVEL'
+        title = 'BAGBAG (SOLSONA) WATERLEVEL'
         # title = 'SAN JULIAN WATERLEVEL' if 'wl' in csv else 'SAN JULIAN RAINFALL'
     
     elif 'Darasdas' in csv:
         alert += 34.83
         alarm += 36.06
         critical += 37.25
-        title = 'BAGBAG WATERLEVEL'
+        title = 'DARASDAS (MARCOS) WATERLEVEL'
         
     elif 'Gasgas' in csv:
         alert += 44.95
         alarm += 45.88
         critical += 46.78
-        title = 'GASGAS WATERLEVEL'
+        title = 'GASGAS (SOLSONA) WATERLEVEL'
         # title = 'DOLORES WATERLEVEL' if 'wl' in csv else 'DOLORES RAINFALL'
 
     elif 'Madongan' in csv:
         alert += 128.54
         alarm += 129.64
         critical += 130.73
-        title = 'MADONGAN WATERLEVEL'
+        title = 'MADONGAN (DINGRAS) WATERLEVEL'
         # title = 'LAPAZ WATERLEVEL' if 'wl' in csv else 'LAPAZ RAINFALL'
 
     elif 'Bonggo' in csv:
         alert += 106.93
         alarm += 108.58
         critical += 110.08
-        title = 'BONGGO WATERLEVEL'
+        title = 'BONGGO (NUEVA ERA) WATERLEVEL'
         # title = 'SAN JULIAN WATERLEVEL' if 'wl' in csv else 'SAN JULIAN RAINFALL'
     
     elif 'Tabtabgan' in csv:
         alert += 46.21
         alarm += 47.07
         critical += 47.93
-        title = 'TABTABAGAN WATERLEVEL'
+        title = 'TABTABAGAN (BANNA) WATERLEVEL'
         
     elif 'Mangato' in csv:
         alert += 5.34
         alarm += 6.85
         critical += 8.27
-        title = 'MANGATO WATERLEVEL'
+        title = 'MANGATO (LAOAG CITY) WATERLEVEL'
         # title = 'LAPAZ WATERLEVEL' if 'wl' in csv else 'LAPAZ RAINFALL'
 
     elif 'Araniw' in csv:
         alert += 1.62
         alarm += 2.85
         critical += 3.90
-        title = 'ARANIW WATERLEVEL'
+        title = 'ARANIW (LAOAG CITY) WATERLEVEL'
         # title = 'SAN JULIAN WATERLEVEL' if 'wl' in csv else 'SAN JULIAN RAINFALL'
     
     elif 'Manalpac' in csv:
         alert += 114.84
         alarm += 116.00
         critical += 117.10
-        title = 'MANALPAC WATERLEVEL'
+        title = 'MANALPAC (SOLSONA) WATERLEVEL'
         
     else:
         pass
@@ -251,10 +251,10 @@ for csv in tqdm(rr_file_list):
     data = pd.read_csv(csv)
     df = pd.DataFrame(data)
     df.set_index('time(utc)', inplace=True)
-#    df.drop(labels='SUM', inplace=True)
-#    df.drop(labels='MEAN', inplace=True)
-#    df.drop(labels='MAX', inplace=True)
-#    df.drop(labels='MIN', inplace=True)
+    df.drop(labels='SUM', inplace=True)
+    df.drop(labels='MEAN', inplace=True)
+    df.drop(labels='MAX', inplace=True)
+    df.drop(labels='MIN', inplace=True)
     time_utc = list(df.index)
 
     # create a list of time with interval of 10mins
