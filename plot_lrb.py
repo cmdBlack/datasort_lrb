@@ -54,6 +54,12 @@ def list_csv_files(folder_path):
     """
     csv_files = glob.glob(os.path.join(folder_path, "*.csv"))
     return csv_files
+    
+    
+def create_dir(dir):
+    # Create output directory if it doesn't exist
+    if not os.path.exists(dir):
+        os.makedir(dir)
 
 
 # color code for rainfall category
@@ -82,12 +88,13 @@ rr_file_list = list_csv_files(folder_path_rr)
 print(wl_file_list)
 print(rr_file_list)
 
-os.mkdir("outputs/waterlevel/png")
-os.mkdir("outputs/waterlevel/svg")
+
+create_dir("outputs/waterlevel/png")
+create_dir("outputs/waterlevel/svg")
 
 
-os.mkdir("outputs/rainfall/png")
-os.mkdir("outputs/rainfall/svg")
+create_dir("outputs/rainfall/png")
+create_dir("outputs/rainfall/svg")
 
 ##copy datalogs.csv to monthly-table
 #destination_path = "outputs/monthly-table/"
